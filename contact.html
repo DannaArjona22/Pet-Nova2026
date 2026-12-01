@@ -40,6 +40,6 @@ document.querySelectorAll('.contact-topics .topic-icon').forEach((icon,index)=>{
 document.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{const select=document.querySelector('#contactTopic');select.value=button.dataset.topic;document.querySelectorAll('[data-topic]').forEach(item=>item.classList.toggle('is-selected',item===button));select.focus()}));
 document.querySelector('#contactForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const values=new FormData(form);const subject=encodeURIComponent(`PETNOVA contact: ${values.get('topic')}`);const body=encodeURIComponent(`Name: ${values.get('name')}\nEmail: ${values.get('email')}\nTopic: ${values.get('topic')}\n\n${values.get('message')}`);document.querySelector('#contactFeedback').textContent='Opening your email app with your message…';window.location.href=`mailto:hello@petnova.pro?subject=${subject}&body=${body}`;});
 </script>
-<script src="transiciones.js"></script><script src="menu-animado.js"></script>
-<script src="sticker-footer.js"></script>
+<script src="js/transiciones.js"></script><script src="js/menu-animado.js"></script>
+<script src="js/sticker-footer.js"></script>
 </body></html>
