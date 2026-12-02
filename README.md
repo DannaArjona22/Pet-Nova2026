@@ -37,16 +37,16 @@ PET NOVA features a modern, colorful and welcoming design inspired by the specia
 
 The website includes:
 
-- Pet-related images and illustrations.
-- Interactive elements and animations.
-- Organized sections and simple navigation.
-- A responsive design for different devices.
+ Pet-related images and illustrations.
+ Interactive elements and animations.
+ Organized sections and simple navigation.
+ A responsive design for different devices.
 
 ## Technologies Used
 
-- **HTML5:** Provides the structure and content of the website.
-- **CSS3:** Controls the design, colors, layouts and animations.
-- **JavaScript:** Adds interactive and dynamic features.
+ **HTML5:** Provides the structure and content of the website.
+ **CSS3:** Controls the design, colors, layouts and animations.
+ **JavaScript:** Adds interactive and dynamic features.
 
 ## Project Purpose
 
@@ -56,15 +56,15 @@ PET NOVA was created to apply web development skills, encourage teamwork and exp
 
 This project was developed through teamwork and collaboration.
 
-- Dana Arjona
-- Francisco Duarte
-- Gabriel Pastrana
-- Johan Duran
-- Kevin Hernandez
-- Sofia Rodriguez
-- Valerie Rodriguez
-- Yaradni Quejada
-- Yerli Miranda
+  Dana Arjona
+  Francisco Duarte
+  Gabriel Pastrana
+  Johan Duran
+  Kevin Hernandez
+  Sofia Rodriguez
+  Valerie Rodriguez
+  Yaradni Quejada
+  Yerli Miranda
 
 ## Live Website
 
