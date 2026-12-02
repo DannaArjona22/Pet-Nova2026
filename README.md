@@ -32,7 +32,7 @@ It includes:
 
 Technologies Used
 
-- **HTML5** – Website structure.
+- HTML5 – Website structure.
 - **CSS3** – Design, layouts and animations.
 - **JavaScript** – Interactive and dynamic features.
 
