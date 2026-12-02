@@ -1,38 +1,66 @@
-PET NOVA 
-About the Project
-PET NOVA is a website designed for pet owners who want to learn more about pet care and explore useful tools for their pets. The project aims to create a friendly and interactive space where people can find information, discover different features and celebrate the special bond they share with their animals.
-Our goal is to combine information, technology and creativity in one place, making the experience simple, enjoyable and accessible.
 
-Main Features
-Home: Introduces PET NOVA, its purpose and the main sections of the website.
-Functions: Presents interactive demonstrations of tools designed to help pet owners, such as pet profiles, health information, calendars and pet alerts.
-About Us: Explains the project's background, mission, values and team members.
-Contact Us: Provides contact information and ways for visitors to reach the project.
-Login: Offers a user interface where visitors can create an account, personalize their profile and access the website's features.
+ PET NOVA
+ Caring for what you love
 
-Design and User Experience
-PET NOVA has a modern, colorful and welcoming design inspired by the connection between people and their pets. It includes pet-related images, interactive elements and organized sections to make navigation easier.
-The website was designed to be visually attractive, easy to use and accessible from different devices.
-Technologies Used
-HTML5: Structures the website and its content.
-CSS3: Controls the visual design, colors, layouts and animations.
-JavaScript: Adds interactivity and dynamic features.
+---
 
-Project Team
-The project was developed through teamwork and collaboration. Each member contributed to different parts of the website.
-Dana Arjona
-Francisco Duarte
-Gabriel Pastrana
-Johan Duran
-Kevin Hernandez
-Sofia Rodriguez
-Valerie Rodriguez
-Yaradni Quejada
-Yerli Miranda
+ About the Project
+
+PET NOVA is a website created for pet owners who want to learn more about pet care and discover useful tools for their animals.
+
+Our goal is to provide a friendly and interactive space that combines information, technology and creativity to make pet care easier and more enjoyable.
+
+ Main Features
+
+| Section | Description |
+|---|---|
+| Home | Introduces PET NOVA and its purpose. |
+| Functions | Presents interactive demonstrations of pet-related tools. |
+| About Us | Shares our mission, values and team. |
+| Contact Us | Provides ways to contact the project. |
+| Login | Allows users to create and personalize their profiles. |
+
+ Design & User Experience
+
+The website features a modern, colorful and welcoming design inspired by the special bond between people and their pets.
+
+It includes:
+ Pet-related images and illustrations.
+ Interactive elements and animations.
+ Organized sections and simple navigation.
+ A responsive layout for different devices.
+
+ Technologies Used
+
+ HTML – Website structure.
+  CSS – Design, layouts and animations.
+  JavaScript – Interactive and dynamic features.
+
+ Project Team
+
+This project was developed through teamwork and collaboration.
+
+1. Dana Arjona
+2. Francisco Duarte
+3. Gabriel Pastrana
+4. Johan Duran
+5. Kevin Hernandez
+6. Sofia Rodriguez
+7. Valerie Rodriguez
+8. Yaradni Quejada
+9. Yerli Miranda
 
 Project Purpose
-PET NOVA was created as a project to apply web development skills, encourage teamwork and explore how technology can make pet care more organized and enjoyable.
-Live Website
-Explore PET NOVA here:
-https://alexandermaares-jpg.github.io/Petnovaa-project-main/
+
+PET NOVA was created to apply web development skills, encourage teamwork and explore how technology can improve the experience of caring for pets.
+
+ Live Website
+
+**Visit our project:**
+
+[ PET NOVA – Explore the Website](https://alexandermaares-jpg.github.io/Petnovaa-project-main/)
+
+---
+
+*PET NOVA – Caring for what you love.*
 
