@@ -32,9 +32,9 @@ It includes:
 
 Technologies Used
 
-- HTML5 – Website structure.
-- **CSS3** – Design, layouts and animations.
-- **JavaScript** – Interactive and dynamic features.
+- HTML – Website structure.
+- CSS – Design, layouts and animations.
+- JavaScript – Interactive and dynamic features.
 
  Project Team
 
