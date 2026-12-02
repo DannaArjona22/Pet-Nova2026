@@ -21,7 +21,7 @@
  <section class="contact-layout" id="contacto"><div class="contact-intro"><p class="eyebrow"><span></span> CONTACT PETNOVA</p><h2>What would you like<br>to <em>find?</em></h2><p>Choose a topic below to get in touch with our team. We’re here to help you and your pet.</p>
  <div class="contact-topics" aria-label="Choose a contact topic"><button type="button" data-topic="General Inquiry"><span class="topic-icon">☏</span>General Inquiry<span class="topic-arrow">›</span></button><button type="button" data-topic="Report a Problem"><span class="topic-icon">⚙</span>Report a Problem<span class="topic-arrow">›</span></button><button type="button" data-topic="Share an Experience"><span class="topic-icon">♡</span>Share an Experience<span class="topic-arrow">›</span></button><button type="button" data-topic="Ask about Petnova"><span class="topic-icon">?</span>Ask about Petnova<span class="topic-arrow">›</span></button></div>
  </div>
- <form class="contact-form" id="contactForm" action="mailto:hello@petnova.pro" method="post" enctype="text/plain"><label for="contactName">Your Name</label><input id="contactName" name="name" autocomplete="name" placeholder="Enter your name" required><label for="contactEmail">Your Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="Enter your email" required><label for="contactTopic">Topic</label><select id="contactTopic" name="topic" required><option value="">Select a topic</option><option>General Inquiry</option><option>Report a Problem</option><option>Share an Experience</option><option>Ask about Petnova</option><option>Partnership</option><option>Other</option></select><label for="contactMessage">Your Message</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell us more..." required></textarea><button class="btn btn-primary" type="submit"><span aria-hidden="true">➤</span> Send Message</button><p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p><small>Your email app will open with your message ready to send.</small></form></section>
+ <form class="contact-form" id="contactForm" novalidate><label for="contactName">Your Name</label><input id="contactName" name="name" autocomplete="name" placeholder="Enter your name" required minlength="2" maxlength="60"><label for="contactEmail">Your Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="Enter your email" required maxlength="100"><label for="contactTopic">Topic</label><select id="contactTopic" name="topic" required><option value="">Select a topic</option><option>General Inquiry</option><option>Report a Problem</option><option>Share an Experience</option><option>Ask about Petnova</option><option>Partnership</option><option>Other</option></select><label for="contactMessage">Your Message</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell us more..." required minlength="10" maxlength="1000"></textarea><button class="btn btn-primary" type="submit"><span aria-hidden="true">➤</span> Send Message</button><p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p><small>Your email app will open with your message ready to send.</small></form></section>
  <section class="contact-page-cta"><span class="cta-paw" aria-hidden="true">♧</span><div><h2>We care for what you love.</h2><p>Together, we can build a happier, healthier life for your pets.</p></div><a class="btn btn-light" href="index.html#inicio">Back to Home <span>→</span></a></section>
 </main>
 <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="index.html#inicio"><img class="brand-logo" src="img/logo%20petnova%20sin%20fondo.png" alt="PETNOVA"></a><p>We care for the animals who make a home with us.</p><nav><a href="index.html#inicio">Home</a><a href="about-us.html">About Us</a><a href="functions.html">Functions</a><a href="contact.html">Contact</a><a href="privacy-terms.html">Privacy &amp; Terms</a></nav></div><div class="footer-bottom"><span>© <span id="contactYear"></span> PETNOVA. All rights reserved.</span><span>Made with care for animals.</span></div></footer>
@@ -38,7 +38,24 @@ const topicIconArt=[
 ];
 document.querySelectorAll('.contact-topics .topic-icon').forEach((icon,index)=>{icon.innerHTML=topicIconArt[index]||topicIconArt[0];});
 document.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{const select=document.querySelector('#contactTopic');select.value=button.dataset.topic;document.querySelectorAll('[data-topic]').forEach(item=>item.classList.toggle('is-selected',item===button));select.focus()}));
-document.querySelector('#contactForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const values=new FormData(form);const subject=encodeURIComponent(`PETNOVA contact: ${values.get('topic')}`);const body=encodeURIComponent(`Name: ${values.get('name')}\nEmail: ${values.get('email')}\nTopic: ${values.get('topic')}\n\n${values.get('message')}`);document.querySelector('#contactFeedback').textContent='Opening your email app with your message…';window.location.href=`mailto:hello@petnova.pro?subject=${subject}&body=${body}`;});
+document.querySelector('#contactForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.currentTarget, fb=document.querySelector('#contactFeedback');
+  const v=new FormData(form);
+  const name=String(v.get('name')).trim(), email=String(v.get('email')).trim();
+  const topic=String(v.get('topic')), message=String(v.get('message')).trim();
+  const topics=[...form.topic.options].map(o=>o.value||o.text).filter(t=>t&&t!=='Select a topic');
+
+  if(name.length<2||name.length>60) return fb.textContent='Please enter your name (2–60 characters).';
+  if(email.length>100||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fb.textContent='Please enter a valid email.';
+  if(!topics.includes(topic)) return fb.textContent='Please choose a topic.';
+  if(message.length<10||message.length>1000) return fb.textContent='Your message must be 10–1000 characters.';
+
+  fb.textContent='Opening your email app with your message…';
+  const subject=encodeURIComponent(`PETNOVA contact: ${topic}`);
+  const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+  window.location.href=`mailto:hello@petnova.pro?subject=${subject}&body=${body}`;
+});
 </script>
 <script src="js/transiciones.js"></script><script src="js/menu-animado.js"></script>
 <script src="js/sticker-footer.js"></script>
