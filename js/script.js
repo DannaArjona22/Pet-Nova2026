@@ -1,10 +1,10 @@
-﻿(() => {
+(() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const modal = $('#dashboardModal');
   const toast = $('#toast');
   let toastTimer;
-  const readStore = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+  const readStore = (key) => { try { const data = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } };
   const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
   const safeText = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); };
@@ -51,11 +51,11 @@
   function renderPets() {
     const pets = readStore('petnova-pets');
     const list = $('#petsList');
-    list.innerHTML = pets.length ? '' : '<div class="empty-state">TodavÃ­a no hay mascotas registradas. AÃ±ade la primera para comenzar.</div>';
+    list.innerHTML = pets.length ? '' : '<div class="empty-state">Todavía no hay mascotas registradas. Añade la primera para comenzar.</div>';
     pets.forEach(pet => {
       const item = document.createElement('div');
       item.className = 'saved-item';
-      item.innerHTML = '<span class="saved-icon" aria-hidden="true">' + (pet.species === 'Gato' ? 'â™¡' : pet.species === 'Perro' ? 'âŒ' : 'âœ¦') + '</span><div class="saved-copy"><b>' + safeText(pet.name) + ' Â· ' + safeText(pet.species) + '</b><small>' + [pet.birthday ? 'Nacimiento: ' + safeText(pet.birthday) : '', pet.notes ? safeText(pet.notes) : ''].filter(Boolean).join(' Â· ') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar ' + safeText(pet.name) + '" data-delete-pet="' + safeText(pet.id) + '">Ã—</button>';
+      item.innerHTML = '<span class="saved-icon" aria-hidden="true">' + (pet.species === 'Gato' ? '♡' : pet.species === 'Perro' ? 'âŒ' : '✦') + '</span><div class="saved-copy"><b>' + safeText(pet.name) + ' · ' + safeText(pet.species) + '</b><small>' + [pet.birthday ? 'Nacimiento: ' + safeText(pet.birthday) : '', pet.notes ? safeText(pet.notes) : ''].filter(Boolean).join(' · ') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar ' + safeText(pet.name) + '" data-delete-pet="' + safeText(pet.id) + '">×</button>';
       list.appendChild(item);
     });
     const select = $('#reminderPet');
@@ -67,27 +67,43 @@
     const reminders = readStore('petnova-reminders').sort((a,b) => a.date.localeCompare(b.date));
     const pets = readStore('petnova-pets');
     const list = $('#remindersList');
-    list.innerHTML = reminders.length ? '' : '<div class="empty-state">No tienes recordatorios todavÃ­a. AÃ±ade una fecha importante.</div>';
+    list.innerHTML = reminders.length ? '' : '<div class="empty-state">No tienes recordatorios Todavía. Añade una fecha importante.</div>';
     reminders.forEach(reminder => {
       const pet = pets.find(item => item.id === reminder.petId);
       const item = document.createElement('div');
       item.className = 'saved-item';
-      item.innerHTML = '<span class="saved-icon" aria-hidden="true">â—·</span><div class="saved-copy"><b>' + safeText(reminder.title) + '</b><small>' + safeText(reminder.date) + (pet ? ' Â· ' + safeText(pet.name) : '') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar recordatorio ' + safeText(reminder.title) + '" data-delete-reminder="' + safeText(reminder.id) + '">Ã—</button>';
+      item.innerHTML = '<span class="saved-icon" aria-hidden="true">◷</span><div class="saved-copy"><b>' + safeText(reminder.title) + '</b><small>' + safeText(reminder.date) + (pet ? ' · ' + safeText(pet.name) : '') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar recordatorio ' + safeText(reminder.title) + '" data-delete-reminder="' + safeText(reminder.id) + '">×</button>';
       list.appendChild(item);
     });
   }
   $('#petForm').addEventListener('submit', event => {
     event.preventDefault();
     const pets = readStore('petnova-pets');
-    pets.push({ id: String(Date.now()) + Math.random().toString(16).slice(2), name: $('#petName').value.trim(), species: $('#petSpecies').value, birthday: $('#petBirthday').value, notes: $('#petNotes').value.trim() });
-    if (!writeStore('petnova-pets', pets)) { $('#petFeedback').textContent = 'No se pudo guardar. Revisa la configuraciÃ³n de almacenamiento del navegador.'; return; }
-    event.target.reset(); $('#petFeedback').textContent = 'Mascota aÃ±adida a este navegador.'; renderPets(); renderReminders(); showToast('Mascota registrada.');
+    const name = $('#petName').value.trim();
+    const species = $('#petSpecies').value;
+    const birthday = $('#petBirthday').value;
+    const notes = $('#petNotes').value.trim();
+    const today = new Date().toISOString().split('T')[0];
+    if (name.length < 1 || name.length > 40 || !['Perro', 'Gato', 'Otro'].includes(species) || notes.length > 100 || pets.length >= 20 || (birthday && birthday > today)) {
+      $('#petFeedback').textContent = 'Revisa los datos: nombre, especie, fecha (no puede ser futura) o límite de 20 mascotas.';
+      return;
+    }
+    pets.push({ id: String(Date.now()) + Math.random().toString(16).slice(2), name, species, birthday, notes });
+    if (!writeStore('petnova-pets', pets)) { $('#petFeedback').textContent = 'No se pudo guardar. Revisa la configuración de almacenamiento del navegador.'; return; }
+    event.target.reset(); $('#petFeedback').textContent = 'Mascota añadida a este navegador.'; renderPets(); renderReminders(); showToast('Mascota registrada.');
   });
   $('#reminderForm').addEventListener('submit', event => {
     event.preventDefault();
     const reminders = readStore('petnova-reminders');
-    reminders.push({ id: String(Date.now()) + Math.random().toString(16).slice(2), title: $('#reminderTitle').value.trim(), date: $('#reminderDate').value, petId: $('#reminderPet').value });
-    if (!writeStore('petnova-reminders', reminders)) { $('#reminderFeedback').textContent = 'No se pudo guardar. Revisa la configuraciÃ³n de almacenamiento del navegador.'; return; }
+    const title = $('#reminderTitle').value.trim();
+    const date = $('#reminderDate').value;
+    const petId = $('#reminderPet').value;
+    if (title.length < 1 || title.length > 70 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || reminders.length >= 100) {
+      $('#reminderFeedback').textContent = 'Revisa los datos: título, fecha o límite de 100 recordatorios.';
+      return;
+    }
+    reminders.push({ id: String(Date.now()) + Math.random().toString(16).slice(2), title, date, petId });
+    if (!writeStore('petnova-reminders', reminders)) { $('#reminderFeedback').textContent = 'No se pudo guardar. Revisa la configuración de almacenamiento del navegador.'; return; }
     event.target.reset(); $('#reminderFeedback').textContent = 'Recordatorio guardado en este navegador.'; renderReminders(); showToast('Recordatorio guardado.');
   });
   $('#petsList').addEventListener('click', event => {
@@ -104,14 +120,14 @@
     writeStore('petnova-reminders', readStore('petnova-reminders').filter(reminder => reminder.id !== button.dataset.deleteReminder));
     renderReminders(); showToast('Recordatorio eliminado.');
   });
-  $('#interestForm').addEventListener('submit', event => {
+  $('#interestForm')?.addEventListener('submit', event => {
     event.preventDefault();
     const interest = $('#interest').value;
     if (!interest) return;
     const interests = readStore('petnova-interests');
     interests.push({interest, createdAt: new Date().toISOString()});
     if (!writeStore('petnova-interests', interests)) { $('#interestFeedback').textContent = 'No se pudo guardar en este navegador.'; return; }
-    $('#interestFeedback').textContent = 'Â¡Gracias! Registramos tu interÃ©s en este navegador.';
+    $('#interestFeedback').textContent = '¡Gracias! Registramos tu interés en este navegador.';
     event.target.reset();
   });
 })();
