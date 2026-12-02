@@ -125,9 +125,23 @@
   document.querySelector('#googleSignIn').addEventListener('click', () => {
     status.textContent = 'Google sign-in will be available when account access is connected.';
   });
-  form.addEventListener('submit', event => {
+    form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    const emailValue = email.value.trim();
+    const nameValue = nameField.querySelector('input').value.trim();
+
+    if (mode === 'signup' && (nameValue.length < 2 || nameValue.length > 60)) {
+      status.textContent = 'Please enter your name (2–60 characters).';
+      return;
+    }
+    if (emailValue.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
+      status.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    if (password.value.length < 8 || password.value.length > 72) {
+      status.textContent = 'Your password must be 8–72 characters.';
+      return;
+    }
     status.textContent = 'Account access is not connected in this prototype yet.';
   });
 })();
