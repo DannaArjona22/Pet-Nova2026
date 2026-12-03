@@ -1,5 +1,5 @@
 /* Pet Nova - Base: estilos compartidos (variables, menú, footer, botones) */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Roboto+Slab:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap');
 :root {
   --purple:#8268d5;
   --cyan:#0cbddc;
@@ -840,4 +840,15 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
     min-width:88px;
     min-height:44px;
   }
+}
+/* Toda la tipografia en Baloo 2 */
+:root {
+  --serif:'Baloo 2',sans-serif;
+  --sans:'Baloo 2',sans-serif;
+  --round:'Baloo 2',sans-serif;
+}
+*,
+*::before,
+*::after {
+  font-family:'Baloo 2',sans-serif !important;
 }

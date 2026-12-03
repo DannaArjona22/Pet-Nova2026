@@ -231,6 +231,14 @@
   }
 }
 
+.functions-hero-transition p {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  line-height: 1.6 !important;
+  font-size: clamp(16px, 2vw, 22px) !important;
+  font-weight: 500 !important;
+}
+
 /* Functions gallery: preserve the supplied centered reveal and flowing parallax images */
 .functions-scroll-hero { --functions-header-height:78px; --functions-surface:#fff; position:relative; height:calc(100svh + 850px); background:#fff;
 }
