@@ -60,6 +60,7 @@ This project was developed through teamwork and collaboration.
 7. Valerie Rodriguez
 8. Yaradni Quejada
 9. Yerli Miranda
+10. Franklin Mares
 
  Project Purpose
 
