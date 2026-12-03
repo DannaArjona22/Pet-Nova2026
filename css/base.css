@@ -666,3 +666,11 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
   .site-header .mobile-auth a:last-child { color:#fff; background:#7654c8;
   }
 }
+
+/* Un solo boton de cuenta: "Sign up" lleva a sign-in.html, y ahi se puede cambiar a "Log in" */
+.site-header .header-auth .header-login { display: none;
+}
+.site-header .mobile-auth a:first-child { display: none;
+}
+.site-header .mobile-auth { grid-template-columns: 1fr;
+}

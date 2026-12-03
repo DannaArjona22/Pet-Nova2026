@@ -55,7 +55,7 @@
     pets.forEach(pet => {
       const item = document.createElement('div');
       item.className = 'saved-item';
-      item.innerHTML = '<span class="saved-icon" aria-hidden="true">' + (pet.species === 'Gato' ? '♡' : pet.species === 'Perro' ? 'âŒ' : '✦') + '</span><div class="saved-copy"><b>' + safeText(pet.name) + ' · ' + safeText(pet.species) + '</b><small>' + [pet.birthday ? 'Nacimiento: ' + safeText(pet.birthday) : '', pet.notes ? safeText(pet.notes) : ''].filter(Boolean).join(' · ') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar ' + safeText(pet.name) + '" data-delete-pet="' + safeText(pet.id) + '">×</button>';
+      item.innerHTML = '<span class="saved-icon" aria-hidden="true">' + (pet.species === 'Gato' ? '♡' : pet.species === 'Perro' ? '🐾' : '✦') + '</span><div class="saved-copy"><b>' + safeText(pet.name) + ' · ' + safeText(pet.species) + '</b><small>' + [pet.birthday ? 'Nacimiento: ' + safeText(pet.birthday) : '', pet.notes ? safeText(pet.notes) : ''].filter(Boolean).join(' · ') + '</small></div><button class="delete-item" type="button" aria-label="Eliminar ' + safeText(pet.name) + '" data-delete-pet="' + safeText(pet.id) + '">×</button>';
       list.appendChild(item);
     });
     const select = $('#reminderPet');

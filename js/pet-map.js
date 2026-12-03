@@ -122,6 +122,19 @@
     }
 
     const seen = new Set();
+    // Seguridad: solo acepta enlaces que empiecen con http:// o https:// (bloquea "javascript:" y otros)
+    function safeWebsite(url) {
+      if (!url) return '';
+      const value = String(url).trim();
+      const full = /^https?:\/\//i.test(value) ? value : 'https://' + value;
+      try {
+        const link = new URL(full);
+        return (link.protocol === 'https:' || link.protocol === 'http:') ? link.href : '';
+      } catch {
+        return '';
+      }
+    }
+
     allPlaces = (data.elements || []).map(element => {
       const tags = element.tags || {};
       const point = element.center || element;
@@ -145,7 +158,8 @@
       const directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + place.lat + ',' + place.lon;
       const directions = '<a href="' + directionsUrl + '" target="_blank" rel="noopener noreferrer">Get directions</a>';
       const phone = place.phone ? '<a href="tel:' + escapeHtml(place.phone.replace(/[^\d+]/g, '')) + '">Call ' + escapeHtml(place.phone) + '</a>' : '';
-      const website = place.website ? '<a href="' + escapeHtml(place.website) + '" target="_blank" rel="noopener noreferrer">Visit website</a>' : '';
+      const site = safeWebsite(place.website);
+      const website = site ? '<a href="' + escapeHtml(site) + '" target="_blank" rel="noopener noreferrer">Visit website</a>' : '';
       const popupHtml = '<div class="pet-map-popup"><span>' + escapeHtml(place.type) + '</span><strong>' + escapeHtml(place.name) + '</strong>' +
         (place.address ? '<small>' + escapeHtml(place.address) + '</small>' : '') + phone + website + directions +
         '<a href="https://www.openstreetmap.org/?mlat=' + place.lat + '&mlon=' + place.lon + '#map=17/' + place.lat + '/' + place.lon + '" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap</a></div>';

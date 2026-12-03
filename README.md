@@ -36,6 +36,17 @@ Technologies Used
 - CSS – Design, layouts and animations.
 - JavaScript – Interactive and dynamic features.
 
+ Security
+
+Basic security measures applied to the project:
+
+- **No private keys in the code.** The project does not use Firebase, Supabase or any private API key. A `.gitignore` file blocks `.env`, `.key` and `.pem` files so they are never uploaded to GitHub.
+- **Form validation.** Contact, Sign in / Sign up, My PETNOVA (pets and reminders) check required fields, length limits, valid email format and valid dates before doing anything.
+- **Safe text.** Text written by the user is escaped before it is shown on the page, so it cannot run code.
+- **Safe links.** The Pet Map only shows website links that start with `http://` or `https://`.
+- **Safe photo upload.** Pet Moments only accepts JPG, PNG, WEBP or GIF photos up to 5 MB, and the photo stays in the browser (it is not uploaded to any server).
+- **Data stays in the browser.** Pets and reminders are saved with `localStorage` on the user's device only.
+
  Project Team
 
 This project was developed through teamwork and collaboration.

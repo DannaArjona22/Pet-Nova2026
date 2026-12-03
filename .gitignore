@@ -1,0 +1,10 @@
+# Seguridad: nunca subir claves ni archivos privados a GitHub
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+config.local.*
+node_modules/
+.DS_Store
+Thumbs.db

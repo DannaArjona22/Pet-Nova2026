@@ -92,7 +92,11 @@
   if (addCard) {
     addCard.querySelector('input').addEventListener('change', function () {
       const file = this.files && this.files[0];
-      if (!file || !file.type.startsWith('image/')) return;
+      // Seguridad: solo fotos JPG, PNG, WEBP o GIF de maximo 5 MB
+      const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+      if (!file) return;
+      if (!allowed.includes(file.type)) { alert('Please choose a JPG, PNG, WEBP or GIF photo.'); this.value = ''; return; }
+      if (file.size > 5 * 1024 * 1024) { alert('The photo is too big. Maximum size is 5 MB.'); this.value = ''; return; }
       const placeholder = addCard.querySelector('.mo-add-ph');
       const img = document.createElement('img');
       img.src = URL.createObjectURL(file);
