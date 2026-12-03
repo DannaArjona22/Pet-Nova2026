@@ -204,7 +204,35 @@
     }
     const languageButton = wrapper.querySelector('button');
     const navForIndicator = wrapper.closest('.main-nav');
-    const activeNavLink = () => navForIndicator && (navForIndicator.querySelector('a.is-active, a[aria-current=\"page\"]') || navForIndicator.querySelector('a'));
+    const activeNavLink = () => navForIndicator && (navForIndicator.querySelector('a.is-active, a[aria-current="page"]') || navForIndicator.querySelector('a'));
+
+    // Desktop: center the selector between the Privacy & Terms link and account actions.
+    // In the tablet/mobile dropdown it stays in normal document flow after the privacy link.
+    const placeLanguageControl = () => {
+      if (!header || !navForIndicator || !privacyLink || !wrapper) return;
+      const desktop = window.matchMedia('(min-width: 1041px)').matches;
+      if (!desktop || navForIndicator.getClientRects().length === 0) {
+        wrapper.style.left = '';
+        return;
+      }
+      const account = header.querySelector(':scope > .header-auth');
+      if (!account || account.getClientRects().length === 0) return;
+      const privacyRect = privacyLink.getBoundingClientRect();
+      const accountRect = account.getBoundingClientRect();
+      const navRect = navForIndicator.getBoundingClientRect();
+      const controlWidth = wrapper.getBoundingClientRect().width;
+      const gapMidpoint = (privacyRect.right + accountRect.left) / 2;
+      const left = gapMidpoint - navRect.left - controlWidth / 2;
+      wrapper.style.left = `${left}px`;
+    };
+
+    const scheduleLanguageControlPlacement = () => window.requestAnimationFrame(placeLanguageControl);
+    scheduleLanguageControlPlacement();
+    window.addEventListener('resize', scheduleLanguageControlPlacement, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleLanguageControlPlacement).catch(() => {});
+    }
+
     const moveIndicator = target => {
       if (!navForIndicator || !target) return;
       const indicator = navForIndicator.querySelector('.nav-indicator');
@@ -217,16 +245,55 @@
       indicator.classList.add('is-ready');
     };
     if (navForIndicator) {
-      languageButton.addEventListener('pointerenter', () => moveIndicator(languageButton));
-      languageButton.addEventListener('focus', () => moveIndicator(languageButton));
-      languageButton.addEventListener('pointerleave', () => moveIndicator(activeNavLink()));
-      languageButton.addEventListener('blur', () => moveIndicator(activeNavLink()));
+      // Hover-driven indicator movement is for mouse/pen only. Touch browsers
+      // may preserve :hover after a tap, so do not shift the indicator on touch.
+      languageButton.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') moveIndicator(languageButton);
+      });
+      languageButton.addEventListener('focus', () => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) moveIndicator(languageButton);
+      });
+      languageButton.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') moveIndicator(activeNavLink());
+      });
+      languageButton.addEventListener('blur', () => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) moveIndicator(activeNavLink());
+      });
     }
-    languageButton.addEventListener('click', () => {
+
+    // One activation path for keyboard/mouse and touch. Some mobile browsers
+    // synthesize a click after pointerup; ignore that duplicate for a short window.
+    let lastTouchActivation = 0;
+    const activateLanguage = () => {
       lang = lang === 'es' ? 'en' : 'es';
       try { localStorage.setItem('pn-lang', lang); } catch (_) {}
       translatePage();
+      scheduleLanguageControlPlacement();
       if (navForIndicator) window.requestAnimationFrame(() => moveIndicator(languageButton));
+    };
+
+    languageButton.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch') return;
+      event.preventDefault();
+      lastTouchActivation = Date.now();
+      activateLanguage();
+    }, { passive: false });
+
+    // Fallback for older mobile Safari / browsers without Pointer Events.
+    if (!('PointerEvent' in window)) {
+      languageButton.addEventListener('touchend', event => {
+        event.preventDefault();
+        lastTouchActivation = Date.now();
+        activateLanguage();
+      }, { passive: false });
+    }
+
+    languageButton.addEventListener('click', event => {
+      if (Date.now() - lastTouchActivation < 800) {
+        event.preventDefault();
+        return;
+      }
+      activateLanguage();
     });
   }
 
