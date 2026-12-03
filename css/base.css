@@ -865,3 +865,15 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
     background: var(--petnova-teal, #00869f);
   }
 }
+
+/* Toda la tipografia en Baloo 2 */
+:root {
+  --serif:'Baloo 2',sans-serif;
+  --sans:'Baloo 2',sans-serif;
+  --round:'Baloo 2',sans-serif;
+}
+*,
+*::before,
+*::after {
+  font-family:'Baloo 2',sans-serif !important;
+}
