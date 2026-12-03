@@ -136,7 +136,16 @@
   .error-section { gap: 10px; }
   .error-text { max-width: 28ch; }
 }
-
+/* Anula márgenes y alturas heredados de base.css */
+.error-section .error-code,
+.error-section .error-title,
+.error-section .error-text {
+  margin: 0;
+}
+.error-section .error-code  { line-height: .8; }
+.error-section .error-title { line-height: 1.1; margin-top: 8px; }
+.error-section .error-text  { line-height: 1.4; }
+.error-section .error-trail { margin-bottom: 0; }
 /* ---------- 9. Dark mode (optional; delete if the site doesn't use it) ---------- */
 [data-theme="dark"] .error-section { background-color: #17112b; }
 [data-theme="dark"] .error-title   { color: #e3d9ff; }
