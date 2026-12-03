@@ -150,3 +150,14 @@
 [data-theme="dark"] .error-section { background-color: #17112b; }
 [data-theme="dark"] .error-title   { color: #e3d9ff; }
 [data-theme="dark"] .error-text    { color: #d9d0f0; }
+/* Fondo que se funde con el beige del footer (evita el corte) */
+:root { --error-page-bg: #f7f4ef; }   /* ajusta si el beige de tu sitio es otro */
+
+.error-section {
+  background-color: var(--error-page-bg);
+  background-image:
+    /* desvanece hacia el beige en la parte baja */
+    linear-gradient(to bottom, transparent 55%, var(--error-page-bg) 100%),
+    radial-gradient(circle at 20% 15%, var(--error-purple-soft), transparent 45%),
+    radial-gradient(circle at 85% 70%, var(--error-cyan-soft), transparent 45%);
+}
