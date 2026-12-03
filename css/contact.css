@@ -38,7 +38,7 @@
   gap: 8%;
   align-items: start;
 }
-.contact-intro h2 { margin: 16px 0; font: 700 clamp(30px, 4vw, 44px)/1.1 var(--serif);
+.contact-intro h2 { margin: 16px 0; font: 700 clamp(30px, 4vw, 44px)/1.1 'Baloo 2',sans-serif;
 }
 .contact-intro > p:not(.eyebrow), .contact-note p { color: var(--muted); font-size: 13px; line-height: 1.8;
 }
@@ -63,7 +63,11 @@
 }
 
 /* Contact page inspired by the supplied PETNOVA mockup */
-.contact-page { background:#fbf7f2;
+.contact-page { background:#fbf7f2; font-family:'Nunito',sans-serif;
+}
+.contact-page h1,.contact-page h2,.contact-page h3 { font-family:'Baloo 2',sans-serif;
+}
+.contact-page button,.contact-page input,.contact-page select,.contact-page textarea { font-family:inherit;
 }
 .contact-page .site-header { z-index:20;
 }
@@ -77,7 +81,7 @@
 }
 .contact-hero-copy .eyebrow { color:#008ca8;
 }
-.contact-hero-copy h1 { margin:12px 0 18px; color:#302044; font:800 clamp(52px,8vw,88px)/.93 var(--serif); letter-spacing:-.055em;
+.contact-hero-copy h1 { margin:12px 0 18px; color:#302044; font:800 clamp(52px,8vw,88px)/.93 'Baloo 2',sans-serif; letter-spacing:-.055em;
 }
 .contact-hero-copy h1 { font-size:clamp(48px,6.6vw,76px);
 }
@@ -91,13 +95,13 @@
 }
 .contact-intro .eyebrow { color:#5840a0;
 }
-.contact-intro h2 { margin:14px 0 16px; color:#312047; font:800 clamp(37px,5vw,54px)/1.02 var(--serif); letter-spacing:-.035em;
+.contact-intro h2 { margin:14px 0 16px; color:#312047; font:800 clamp(37px,5vw,54px)/1.02 'Baloo 2',sans-serif; letter-spacing:-.035em;
 }
 .contact-intro > p:not(.eyebrow) { max-width:470px; font-size:16px;
 }
 .contact-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:32px;
 }
-.contact-topics button { display:flex; align-items:center; gap:12px; min-height:72px; padding:13px 16px; border:1px solid transparent; border-radius:18px; color:#5439a0; background:#eee6f6; font:800 14px var(--round); text-align:left; cursor:pointer; transition:transform .2s,background .2s,border-color .2s;
+.contact-topics button { display:flex; align-items:center; gap:12px; min-height:72px; padding:13px 16px; border:1px solid transparent; border-radius:18px; color:#5439a0; background:#eee6f6; font:800 14px 'Nunito',sans-serif; text-align:left; cursor:pointer; transition:transform .2s,background .2s,border-color .2s;
 }
 .contact-topics button:hover,.contact-topics button:focus-visible,.contact-topics button.is-selected { border-color:#10abc2; background:#e4f7f8; transform:translateY(-2px); outline:none;
 }
@@ -111,9 +115,9 @@
 }
 .contact-form { padding:27px; border:1px solid rgb(86 61 112 / 8%); border-radius:22px; background:rgb(255 253 250 / 94%); box-shadow:0 14px 34px rgb(46 31 57 / 11%);
 }
-.contact-form label { margin:0 0 7px; color:#392555; font:800 13px var(--round);
+.contact-form label { margin:0 0 7px; color:#392555; font:800 13px 'Nunito',sans-serif;
 }
-.contact-form input,.contact-form select,.contact-form textarea { box-sizing:border-box; width:100%; margin:0 0 15px; padding:12px 14px; border:1px solid #d9d0d5; border-radius:14px; color:#34254b; background:#fffdfa; font:500 14px var(--sans);
+.contact-form input,.contact-form select,.contact-form textarea { box-sizing:border-box; width:100%; margin:0 0 15px; padding:12px 14px; border:1px solid #d9d0d5; border-radius:14px; color:#34254b; background:#fffdfa; font:500 14px 'Nunito',sans-serif;
 }
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus { border-color:#08a5bd; outline:3px solid rgb(8 165 189 / 14%);
 }
@@ -129,7 +133,7 @@
 }
 .contact-page-cta div { flex:1;
 }
-.contact-page-cta h2 { margin:0 0 5px; font:700 clamp(23px,3vw,34px) var(--serif);
+.contact-page-cta h2 { margin:0 0 5px; font:700 clamp(23px,3vw,34px) 'Baloo 2',sans-serif;
 }
 .contact-page-cta p { margin:0; font-size:15px;
 }
@@ -211,7 +215,7 @@
 }
 .contact-hero-light .contact-hero-photo img { border-radius:inherit; object-fit:cover; object-position:center 48%;
 }
-.contact-hero-light .contact-hero-copy { z-index:3; width:min(900px,100%); text-align:center; font-family:'Nunito',var(--round),sans-serif;
+.contact-hero-light .contact-hero-copy { z-index:3; width:min(900px,100%); text-align:center; font-family:'Nunito',sans-serif;
 }
 .contact-hero-light .contact-hero-copy { position:relative; top:0; margin-top:clamp(90px,13vh,145px); transform:none;
 }
@@ -219,13 +223,13 @@
 }
 .contact-hero-light .eyebrow span { background:#c0a1fa;
 }
-.contact-hero-light h1 { margin:0 0 18px; color:#302044; font-family:'Nunito',var(--round),sans-serif; font-size:clamp(38px,4.2vw,56px); font-weight:800; line-height:1.12; letter-spacing:-.025em; text-shadow:none;
+.contact-hero-light h1 { margin:0 0 18px; color:#302044; font-family:'Baloo 2',sans-serif; font-size:clamp(38px,4.2vw,56px); font-weight:800; line-height:1.12; letter-spacing:-.025em; text-shadow:none;
 }
 .contact-hero-light h1 { transform:none;
 }
 .contact-hero-light h1 em { color:#6849aa; font-style:normal;
 }
-.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { max-width:540px; margin:0 auto; color:#54476a; font-family:'Nunito',var(--round),sans-serif; font-size:clamp(15px,1.3vw,17px); line-height:1.6; text-shadow:none;
+.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { max-width:540px; margin:0 auto; color:#54476a; font-family:'Nunito',sans-serif; font-size:clamp(15px,1.3vw,17px); line-height:1.6; text-shadow:none;
 }
 .contact-hero-light .contact-hero-copy > .btn { margin-top:24px; padding:14px 24px; border:1px solid rgb(255 255 255 / 70%); border-radius:999px; background:linear-gradient(110deg,#6346a2,#8062bb); box-shadow:0 8px 24px rgb(0 0 0 / 22%);
 }
@@ -274,21 +278,21 @@
 }
 .contact-hero-light h1 em { color:#6849aa;
 }
-.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { color:#54476a; font-family:'Nunito',var(--round),sans-serif; text-shadow:0 1px 9px rgb(255 255 255 / 95%);
+.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { color:#54476a; font-family:'Nunito',sans-serif; text-shadow:0 1px 9px rgb(255 255 255 / 95%);
 }
 .contact-hero-light { background:linear-gradient(135deg,#7656c1 0%,#6845b2 58%,#56379d 100%);
 }
 .contact-hero-light .contact-hero-copy { z-index:auto; margin-top:clamp(70px,10vh,115px);
 }
-.contact-hero-light .contact-hero-copy .eyebrow { color:#eee6ff; font:800 12px/1.2 'Nunito',var(--round),sans-serif; letter-spacing:.2em;
+.contact-hero-light .contact-hero-copy .eyebrow { color:#eee6ff; font:800 12px/1.2 'Nunito',sans-serif; letter-spacing:.2em;
 }
 .contact-hero-light .contact-hero-copy .eyebrow span { background:#0cbddc;
 }
-.contact-hero-light h1 { margin:16px 0 14px; color:#fff; font:700 clamp(64px,9vw,112px)/.94 var(--serif); letter-spacing:-.045em; text-shadow:none;
+.contact-hero-light h1 { margin:16px 0 14px; color:#fff; font:700 clamp(64px,9vw,112px)/.94 'Baloo 2',sans-serif; letter-spacing:-.045em; text-shadow:none;
 }
 .contact-hero-light h1 em { position:relative; z-index:3; color:#d9c5ff; font-style:normal;
 }
-.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { color:#f4efff; font:500 clamp(15px,1.5vw,19px)/1.55 'Nunito',var(--round),sans-serif; text-shadow:none;
+.contact-hero-light .contact-hero-copy > p:not(.eyebrow) { color:#f4efff; font:500 clamp(15px,1.5vw,19px)/1.55 'Nunito',sans-serif; text-shadow:none;
 }
 .contact-hero-light .contact-hero-lines path { stroke:#d7c6ff; opacity:.65; filter:none;
 }
@@ -336,13 +340,13 @@
 }
 .info-page + .site-footer .footer-brand .brand-logo { width:138px; height:92px; object-fit:contain;
 }
-.info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1 / span 2; max-width:300px; margin:0; color:#e0d9ea; font:500 16px/1.65 'DM Sans',sans-serif;
+.info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1 / span 2; max-width:300px; margin:0; color:#e0d9ea; font:500 16px/1.65 'Nunito',sans-serif;
 }
 .info-page + .site-footer .footer-top nav { grid-column:3; grid-row:1 / span 2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 20px; width:100%;
 }
 .info-page + .site-footer .footer-top nav::before { content:'EXPLORE PETNOVA'; grid-column:1 / -1; margin-bottom:5px; color:#bca9e8; font:800 10px/1.2 'Nunito',sans-serif; letter-spacing:.17em;
 }
-.info-page + .site-footer .footer-top nav a { color:#f7f4fc; font:700 13px/1.35 'DM Sans',sans-serif; transition:color .2s ease,transform .2s ease;
+.info-page + .site-footer .footer-top nav a { color:#f7f4fc; font:700 13px/1.35 'Nunito',sans-serif; transition:color .2s ease,transform .2s ease;
 }
 .info-page + .site-footer .footer-top nav a:hover { color:#75e7f1; transform:translateX(3px);
 }
