@@ -52,7 +52,7 @@
   const attributeNames = ['alt', 'aria-label', 'placeholder', 'title'];
 
   function translateText(node) {
-    if (!node || !node.parentElement || node.parentElement.closest('script,style,svg,noscript,#reminderPet option:not([value=\"\"])')) return;
+    if (!node || !node.parentElement || node.parentElement.closest('script,style,svg,noscript,.language-control,[translate=\"no\"],.notranslate,#reminderPet option:not([value=\"\"])')) return;
     const savedItem = node.parentElement.closest('.saved-item');
     if (savedItem && !node.parentElement.closest('.pet-species')) return;
     const current = node.textContent;
@@ -79,7 +79,7 @@
   }
 
   function translateAttributes(element) {
-    if (!element) return;
+    if (!element || (element.closest && element.closest('.language-control,[translate="no"],.notranslate'))) return;
     const savedItem = element.closest('.saved-item');
     attributeNames.forEach(attribute => {
       if (savedItem && attribute !== 'aria-label') return;
@@ -111,7 +111,7 @@
     }
     if (root.nodeType !== Node.ELEMENT_NODE && root !== document) return;
     const tree = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: node => (!node.parentElement || node.parentElement.closest('script,style,svg,noscript'))
+      acceptNode: node => (!node.parentElement || node.parentElement.closest('script,style,svg,noscript,.language-control,[translate="no"],.notranslate'))
         ? NodeFilter.FILTER_REJECT
         : (node.textContent.trim() || records.has(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT)
     });
@@ -180,8 +180,9 @@
   function addLanguageButton() {
     if (document.querySelector('.language-control')) return;
     const wrapper = document.createElement('div');
-    wrapper.className = 'language-control';
-    wrapper.innerHTML = '<button class="language-button" type="button" aria-label="Switch language to Spanish" title="Switch to Spanish"><span data-lang="es">ES</span><i aria-hidden="true">/</i><span data-lang="en">EN</span></button>';
+    wrapper.className = 'language-control notranslate';
+    wrapper.setAttribute('translate', 'no');
+    wrapper.innerHTML = '<button class="language-button notranslate" type="button" translate="no" aria-label="Switch language to Spanish" title="Switch to Spanish"><span data-lang="es" translate="no">ES</span><i aria-hidden="true" translate="no">/</i><span data-lang="en" translate="no">EN</span></button>';
     const header = document.querySelector('.site-header');
     const nav = header && header.querySelector(':scope > .main-nav');
     const privacyLink = nav && nav.querySelector('a[href*="privacy-terms"]');
