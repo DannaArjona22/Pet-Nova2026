@@ -841,14 +841,27 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
     min-height:44px;
   }
 }
-/* Toda la tipografia en Baloo 2 */
-:root {
-  --serif:'Baloo 2',sans-serif;
-  --sans:'Baloo 2',sans-serif;
-  --round:'Baloo 2',sans-serif;
+
+
+/* Reliable mobile language control: native button click + generous touch target. */
+.language-button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
-*,
-*::before,
-*::after {
-  font-family:'Baloo 2',sans-serif !important;
+@media (hover: none), (pointer: coarse) {
+  .language-button {
+    min-width: 88px;
+    min-height: 44px;
+  }
+  /* Touch devices can retain :hover after a tap; reserve hover styling for presses. */
+  .language-button:hover {
+    color: var(--ink);
+    background: transparent;
+    box-shadow: none;
+  }
+  .language-button:active {
+    color: #fff;
+    background: var(--petnova-teal, #00869f);
+  }
 }
