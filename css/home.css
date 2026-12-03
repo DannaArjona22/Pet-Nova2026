@@ -4786,3 +4786,123 @@ html.dark-mode .values::before, body.dark-mode .values::before, html[data-theme=
 #intro-app.intro-strip::before,
 #intro-app.intro-strip::after { display: none;
 }
+
+/* ===== Care panels: polaroids en abanico que se voltean ===== */
+#bienestar .care-panels-index { display: none;
+}
+#bienestar .care-panels-row { display: flex; justify-content: center; align-items: center; gap: 0; width: min(1180px, 94%); height: 470px; margin: 40px auto 0; counter-reset: panel;
+}
+/* la tarjeta (sin fondo, solo contiene las dos caras) */
+#bienestar .care-panel,
+#bienestar .care-panel.is-active,
+#bienestar .care-panel.is-visible { position: relative; flex: 0 0 250px; width: 250px; height: 360px; min-width: 0; margin: 0 -4px; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; filter: none; cursor: pointer; text-align: left; counter-increment: panel; perspective: 1100px; transition: transform .5s cubic-bezier(.34,1.4,.5,1);
+}
+/* abanico */
+#bienestar .care-panel:nth-child(1) { transform: rotate(-9deg) translateY(26px); z-index: 1;
+}
+#bienestar .care-panel:nth-child(2) { transform: rotate(-3deg) translateY(4px); z-index: 2;
+}
+#bienestar .care-panel:nth-child(3) { transform: rotate(3deg) translateY(4px); z-index: 2;
+}
+#bienestar .care-panel:nth-child(4) { transform: rotate(9deg) translateY(26px); z-index: 1;
+}
+#bienestar .care-panel.is-active { transform: rotate(0) translateY(-22px) scale(1.06); z-index: 5;
+}
+
+/* ---- cara de adelante: polaroid ---- */
+#bienestar .care-panel::after { content: ""; display: block; opacity: 1; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border-radius: 16px; background: #fffdf8; box-shadow: 0 22px 40px rgb(0 40 55 / 35%);
+}
+#bienestar .care-panel img { position: absolute; z-index: 1; top: 12px; right: 12px; bottom: 74px; left: 12px; width: calc(100% - 24px); height: calc(100% - 86px); border-radius: 10px; object-fit: cover; transform: none; filter: none;
+}
+#bienestar .care-panel-title { position: absolute; z-index: 1; top: auto; right: 14px; bottom: 24px; left: 18px; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; color: #3f2f63; font: 900 18px/1 'Nunito', sans-serif; letter-spacing: .06em; writing-mode: horizontal-tb; transform: none; opacity: 1;
+}
+/* numero tipo sticker */
+#bienestar .care-panel::before { content: "0" counter(panel); opacity: 1; position: absolute; z-index: 2; top: -14px; right: -12px; left: auto; bottom: auto; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #0cbddc; color: #fff; -webkit-text-stroke: 0; font: 900 21px/1 'Nunito', sans-serif; letter-spacing: 0; box-shadow: 0 8px 18px rgb(0 40 55 / 30%); backdrop-filter: none; transform: rotate(12deg);
+}
+/* las piezas de adelante se voltean */
+#bienestar .care-panel::after,
+#bienestar .care-panel img,
+#bienestar .care-panel-title,
+#bienestar .care-panel::before { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .75s cubic-bezier(.4,.2,.2,1);
+}
+
+/* ---- cara de atras: info ---- */
+#bienestar .care-panel-copy { position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; max-width: none; padding: 26px 24px; border-radius: 16px; background: radial-gradient(circle at 85% 12%, rgb(12 189 220 / 35%) 0 70px, transparent 71px), linear-gradient(160deg, #5b4588, #36285a); color: #fff; opacity: 1; pointer-events: none; box-shadow: 0 22px 40px rgb(0 40 55 / 35%); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(-180deg); transition: transform .75s cubic-bezier(.4,.2,.2,1);
+}
+#bienestar .care-panel-copy::before { content: "0" counter(panel); position: absolute; top: 18px; left: 22px; display: block; margin: 0; padding: 0; border-radius: 0; background: none; color: #6fe3f2; font: 900 64px/1 'Nunito', sans-serif; letter-spacing: -.04em; transform: none;
+}
+#bienestar .care-panel-copy::after { content: "Tap to flip back ↺"; margin-top: 16px; color: #b8a9df; font: 700 12px/1 'DM Sans', sans-serif; letter-spacing: .04em;
+}
+#bienestar .care-panel-icon { display: none;
+}
+#bienestar .care-panel-copy b { display: block; margin-bottom: 10px; color: #fff; font: 900 26px/1.1 'Nunito', sans-serif;
+}
+#bienestar .care-panel-copy small { display: block; color: #e0d9ea; font: 500 15px/1.55 'DM Sans', sans-serif;
+}
+
+/* volteada (click, o pasar el mouse en computadora) */
+#bienestar .care-panel.is-active::after,
+#bienestar .care-panel.is-active img,
+#bienestar .care-panel.is-active .care-panel-title { transform: rotateY(180deg);
+}
+#bienestar .care-panel.is-active::before { transform: rotate(12deg) rotateY(180deg);
+}
+#bienestar .care-panel.is-active .care-panel-copy { transform: rotateY(0);
+}
+@media (hover: hover) {
+  #bienestar .care-panel-copy::after { content: "PETNOVA TOOL"; color: #6fe3f2; letter-spacing: .16em;
+  }
+  #bienestar .care-panel:hover { transform: rotate(0) translateY(-22px) scale(1.06); z-index: 5;
+  }
+  #bienestar .care-panel:hover::after,
+  #bienestar .care-panel:hover img,
+  #bienestar .care-panel:hover .care-panel-title { transform: rotateY(180deg);
+  }
+  #bienestar .care-panel:hover::before { transform: rotate(12deg) rotateY(180deg);
+  }
+  #bienestar .care-panel:hover .care-panel-copy { transform: rotateY(0);
+  }
+}
+#bienestar .care-panel:focus-visible { outline: 3px solid #fff; outline-offset: 8px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  #bienestar .care-panel, #bienestar .care-panel.is-active, #bienestar .care-panel.is-visible { flex-basis: 200px; width: 200px; height: 300px; margin: 0 -6px;
+  }
+}
+
+/* Celular: 2 por fila, sin abanico */
+@media (max-width: 760px) {
+  #bienestar .care-panels-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; width: 92%; height: auto;
+  }
+  #bienestar .care-panel, #bienestar .care-panel.is-active, #bienestar .care-panel.is-visible { width: 100%; height: 250px; margin: 0;
+  }
+  #bienestar .care-panel:nth-child(odd) { transform: rotate(-2deg);
+  }
+  #bienestar .care-panel:nth-child(even) { transform: rotate(2deg);
+  }
+  #bienestar .care-panel.is-active { transform: rotate(0) scale(1.03);
+  }
+  #bienestar .care-panel img { top: 8px; right: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 58px);
+  }
+  #bienestar .care-panel-title { bottom: 17px; left: 12px; font-size: 12px; letter-spacing: .03em;
+  }
+  #bienestar .care-panel::before { width: 42px; height: 42px; top: -10px; right: -8px; font-size: 15px;
+  }
+  #bienestar .care-panel-copy { padding: 16px 14px;
+  }
+  #bienestar .care-panel-copy::before { top: 12px; left: 14px; font-size: 40px;
+  }
+  #bienestar .care-panel-copy b { font-size: 17px; margin-bottom: 6px;
+  }
+  #bienestar .care-panel-copy small { font-size: 12.5px; line-height: 1.45;
+  }
+  #bienestar .care-panel-copy::after { margin-top: 10px; font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bienestar .care-panel, #bienestar .care-panel *, #bienestar .care-panel::before, #bienestar .care-panel::after { transition: none;
+  }
+}
