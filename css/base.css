@@ -706,11 +706,19 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
   letter-spacing:0;
   white-space:nowrap;
   cursor:pointer;
-  transition:color .22s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  pointer-events:auto;
+  transition:color .22s ease, background-color .22s ease;
 }
 .language-button:hover,
 .language-button:focus-visible {
   color:#fff;
+  background:var(--petnova-teal,#00869f);
+}
+.language-button:active {
+  color:#fff;
+  background:var(--petnova-teal,#00869f);
 }
 .language-button:focus-visible {
   outline:2px solid var(--cyan);
@@ -805,4 +813,31 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
 }
 @media (max-width:760px) {
   .language-control-floating { top:14px; right:18px; }
+}
+
+/* Language selector: center it in the free space after Privacy & Terms on desktop.
+   On tablet/mobile it returns to the normal dropdown flow after the privacy link. */
+@media (min-width:1041px) {
+  .site-header > .main-nav > .language-control {
+    position:absolute;
+    top:50%;
+    left:100%;
+    transform:translateY(-50%);
+    margin:0;
+    z-index:3;
+  }
+}
+@media (max-width:1040px) {
+  .site-header > .main-nav > .language-control {
+    position:static;
+    left:auto;
+    top:auto;
+    transform:none;
+    align-self:flex-start;
+    margin:2px 0 6px 14px;
+  }
+  .language-button {
+    min-width:88px;
+    min-height:44px;
+  }
 }
