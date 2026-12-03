@@ -62,6 +62,7 @@ This project was developed through teamwork and collaboration.
 9. Yerli Miranda
 10. Franklin Mares
 11. Oliver Montenegro
+12. Priscila Diez
 
  Project Purpose
 
