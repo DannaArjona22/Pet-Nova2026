@@ -674,3 +674,135 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip;
 }
 .site-header .mobile-auth { grid-template-columns: 1fr;
 }
+
+
+/* PETNOVA language selector: same navigation treatment, with a stable width. */
+.language-control {
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  margin:0;
+  position:relative;
+  z-index:2;
+}
+.language-button {
+  appearance:none;
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:82px;
+  min-width:82px;
+  min-height:42px;
+  padding:9px 10px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--ink);
+  box-shadow:none;
+  font:800 15px/1 'DM Sans',sans-serif;
+  letter-spacing:0;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .22s ease;
+}
+.language-button:hover,
+.language-button:focus-visible {
+  color:#fff;
+}
+.language-button:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+.language-button span[data-lang] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  color:inherit;
+  opacity:.72;
+  font-weight:800;
+}
+.language-button span[data-lang].is-selected {
+  opacity:1;
+  font-weight:900;
+}
+.language-button i {
+  color:currentColor;
+  opacity:.55;
+  font-style:normal;
+}
+@media (max-width:760px) {
+  .site-header > .main-nav > .language-control {
+    align-self:flex-start;
+    margin:2px 0 4px 14px;
+  }
+  .language-button {
+    min-height:40px;
+    font-size:14px;
+  }
+}
+
+
+/* Tablet-width safety: retain the existing header design without squeezing nav and account actions. */
+@media (min-width:901px) and (max-width:1040px) {
+  .site-header { justify-content:space-between; }
+  .site-header > .menu-toggle {
+    display:flex;
+    order:3;
+    margin-left:auto;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    padding:9px;
+    z-index:31;
+  }
+  .site-header > .menu-toggle span { display:block; width:22px; height:2px; background:var(--deep); }
+  .site-header > .header-auth { display:none; }
+  .site-header > .main-nav {
+    display:none;
+    position:absolute;
+    top:calc(100% - 1px);
+    left:0;
+    right:0;
+    transform:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:20px 6%;
+    white-space:normal;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 18px 28px rgb(48 34 63 / 9%);
+    z-index:29;
+  }
+  .site-header > .main-nav.open { display:flex; }
+  .site-header > .main-nav > a { display:flex; width:100%; justify-content:flex-start; padding:11px 14px; }
+  .site-header > .main-nav > .language-control { align-self:flex-start; margin:2px 0 4px 14px; }
+  .site-header .mobile-auth { display:grid; gap:8px; margin-top:6px; padding-top:14px; border-top:1px solid var(--line); }
+  .site-header .mobile-auth a { padding:12px 14px; border-radius:12px; color:#514366; background:#fff; font-size:13px; font-weight:800; }
+  .site-header .mobile-auth a:last-child { color:#fff; background:var(--petnova-teal,#00869f); }
+}
+
+/* Sign-in page has no site navbar; keep the language control in the form panel. */
+.language-control-floating {
+  position:absolute;
+  top:18px;
+  right:clamp(22px,4vw,60px);
+  z-index:20;
+}
+.language-control-floating .language-button:hover,
+.language-control-floating .language-button:focus-visible {
+  color:#fff;
+  background:var(--cyan);
+  box-shadow:0 7px 18px rgba(12,189,220,.22);
+}
+@media (max-width:760px) {
+  .language-control-floating { top:14px; right:18px; }
+}
