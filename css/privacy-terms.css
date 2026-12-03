@@ -1,0 +1,129 @@
+/* Pet Nova - Privacy & Terms */
+.btn-primary {
+  background:var(--deep)
+}
+.eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+.eyebrow>span {
+  display:inline-block;
+  width:20px;
+  height:2px;
+  background:var(--cyan)
+}
+.services {
+  padding-top:100px;
+  padding-bottom:110px
+}
+@media(max-width:700px) {
+  .services {
+    padding-top:70px;
+    padding-bottom:75px
+  }
+}
+
+/* Informational pages */
+.info-page { min-height: 70vh;
+}
+.info-banner {
+  padding: 90px 8% 85px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #8068d2, #6449ad);
+}
+.info-banner .eyebrow { justify-content: center; color: #eee8ff;
+}
+.info-banner h1 {
+  margin: 20px 0 14px;
+  font: 700 clamp(42px, 7vw, 78px)/1 var(--serif);
+}
+.info-banner h1 em { color: #d7c5ff; font-style: normal;
+}
+.info-banner > p:last-child { max-width: 560px; margin: 0 auto; color: #f1ecff;
+}
+.legal-content { width: min(820px, 88%); margin: 60px auto 85px;
+}
+.legal-content section { padding: 25px 0; border-bottom: 1px solid var(--line);
+}
+.legal-content h2 { color: var(--deep); font: 700 30px var(--serif);
+}
+.legal-content h3 { margin: 22px 0 5px; font: 800 15px var(--round);
+}
+.legal-content p { color: var(--muted); font-size: 13px; line-height: 1.85;
+}
+.legal-content .legal-updated,.legal-content .legal-note { font-size: 11px;
+}
+.legal-content .legal-toc { font-size: 12px;
+}
+.legal-content .legal-toc a { color: var(--purple); text-decoration: none; font-weight: 600;
+}
+.legal-content .legal-toc a:hover { text-decoration: underline;
+}
+.legal-content > .btn { margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .info-banner { padding: 70px 7% 65px;
+  }
+  .legal-content { margin: 40px auto 60px;
+  }
+}
+.services {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(to bottom, rgba(12,189,220,.12), transparent 105px);
+}
+
+/* Small acts of care: clear, warm editorial cards */
+.services { padding-block: clamp(76px, 8vw, 118px);
+}
+
+/* Premium expandable care panels */
+.services { overflow: hidden; background-color: #f8f5ed; background-image: radial-gradient(ellipse at 50% 0%, rgb(12 189 220 / 9%), transparent 48%);
+}
+
+/* Editorial care bento: staggered image reveal, no accordion or cursor tilt */
+.services { overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgb(12 189 220 / 8%), transparent 48%), #f8f5ed;
+}
+
+/* About Us footer: structured brand block, clear navigation and stronger close */
+.info-page + .site-footer { padding:56px clamp(24px,6vw,96px) 20px; border-top:4px solid #00869f; background:radial-gradient(ellipse at 92% 8%,rgb(12 189 220 / 13%),transparent 34%),linear-gradient(135deg,#36294f,#292138 72%,#302545);
+}
+.info-page + .site-footer .footer-top { display:grid; grid-template-columns:minmax(150px,.55fr) minmax(220px,1fr) minmax(300px,1.25fr); align-items:center; gap:clamp(18px,3vw,42px); width:min(1100px,100%); margin:0 auto; padding-bottom:34px;
+}
+.info-page + .site-footer .footer-brand { grid-column:1; grid-row:1 / span 2; align-self:center;
+}
+.info-page + .site-footer .footer-brand .brand-logo { width:138px; height:92px; object-fit:contain;
+}
+.info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1 / span 2; max-width:300px; margin:0; color:#e0d9ea; font:500 16px/1.65 'DM Sans',sans-serif;
+}
+.info-page + .site-footer .footer-top nav { grid-column:3; grid-row:1 / span 2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 20px; width:100%;
+}
+.info-page + .site-footer .footer-top nav::before { content:'EXPLORE PETNOVA'; grid-column:1 / -1; margin-bottom:5px; color:#bca9e8; font:800 10px/1.2 'Nunito',sans-serif; letter-spacing:.17em;
+}
+.info-page + .site-footer .footer-top nav a { color:#f7f4fc; font:700 13px/1.35 'DM Sans',sans-serif; transition:color .2s ease,transform .2s ease;
+}
+.info-page + .site-footer .footer-top nav a:hover { color:#75e7f1; transform:translateX(3px);
+}
+.info-page + .site-footer .footer-bottom { width:min(1100px,100%); margin:0 auto; padding-top:17px; border-top:1px solid rgb(255 255 255 / 15%); color:#c7bfd3; font-size:11px;
+}
+@media (max-width:760px) {
+  .info-page + .site-footer { padding:38px 24px 20px;
+  }
+  .info-page + .site-footer .footer-top { grid-template-columns:96px minmax(0,1fr); gap:15px; padding-bottom:25px;
+  }
+  .info-page + .site-footer .footer-brand { grid-column:1; grid-row:1;
+  }
+  .info-page + .site-footer .footer-brand .brand-logo { width:96px; height:68px;
+  }
+  .info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1; font-size:13px;
+  }
+  .info-page + .site-footer .footer-top nav { grid-column:1 / -1; grid-row:2; gap:12px 16px;
+  }
+  .info-page + .site-footer .footer-bottom { align-items:flex-start;
+  }
+}

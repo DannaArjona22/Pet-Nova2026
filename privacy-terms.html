@@ -6,7 +6,9 @@
 <title>Privacy &amp; Terms | PETNOVA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/privacy-terms.css">
+<link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Skip to content</a>
@@ -82,9 +84,37 @@
  <a class="btn btn-primary" href="index.html#inicio">Back to Home <span>→</span></a>
  </article>
 </main>
-<footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="index.html#inicio"><img class="brand-logo" src="img/logo%20petnova%20sin%20fondo.png" alt="PETNOVA"></a><p>We care for the animals who make a home with us.</p><nav><a href="index.html#inicio">Home</a><a href="about-us.html">About Us</a><a href="functions.html">Functions</a><a href="contact.html">Contact</a><a href="privacy-terms.html">Privacy &amp; Terms</a></nav></div><div class="footer-bottom"><span>© <span id="legalYear"></span> PETNOVA · Panama</span><span>Made with care for animals.</span></div></footer>
+<footer class="pn-footer">
+  <svg class="pn-footer-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0, 480 70, 720 38 S 1200 0, 1440 34 L1440 70 L0 70 Z" fill="#5b4588"/></svg>
+  <div class="pn-footer-body">
+    <div class="pn-footer-paws" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg></div>
+    <div class="pn-footer-inner">
+      <div class="pn-footer-brand">
+        <a class="pn-footer-logo" href="index.html#inicio"><img src="img/logo%20petnova%20sin%20fondo.png" alt="PETNOVA logo"></a>
+        <p>We care for the animals who make a home with us.</p>
+      </div>
+      <nav class="pn-footer-nav" aria-label="Footer">
+        <p class="pn-footer-title">EXPLORE</p>
+        <ul>
+          <li><a href="index.html#inicio">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="functions.html">Functions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-terms.html" aria-current="page">Privacy &amp; Terms</a></li>
+        </ul>
+      </nav>
+      <div class="pn-footer-cta">
+        <p class="pn-footer-title">SAY HELLO</p>
+        <p>Questions about your pet or PETNOVA? We would love to hear from you.</p>
+        <a class="pn-footer-btn" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <p class="pn-footer-word" aria-hidden="true">petnova</p>
+    <div class="pn-footer-bottom">
+      <span>© <span id="legalYear"></span> PETNOVA · Panama</span>
+      <span>Made with care for every paw.</span>
+    </div> </footer>
 <script>const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#mainNav');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));document.querySelector('#legalYear').textContent=new Date().getFullYear();</script>
 <script src="js/transiciones.js"></script>
 <script src="js/menu-animado.js"></script>
-<script src="js/sticker-footer.js"></script>
 </body></html>

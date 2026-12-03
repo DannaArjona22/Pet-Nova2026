@@ -1,0 +1,566 @@
+/* Pet Nova - About Us */
+.btn-light {
+  background:var(--white);
+  color:var(--deep)
+}
+.eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+.eyebrow>span {
+  display:inline-block;
+  width:20px;
+  height:2px;
+  background:var(--cyan)
+}
+.community {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f0e9e2
+}
+@media(max-width:700px) {
+  .values,.community {
+    grid-template-columns:1fr
+  }
+}
+
+/* Informational pages */
+.info-page { min-height: 70vh;
+}
+.info-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  width: min(1100px, 88%);
+  margin: 80px auto;
+}
+.info-story-image { height: 440px; overflow: hidden; background: var(--sand);
+}
+.info-story-image img { object-position: center;
+}
+.info-story-image:has(> img[src="img/doggi.png"]) { display:flex; align-items:flex-end; justify-content:center; height:500px; overflow:hidden; background:transparent;
+}
+.info-story-image img[src="img/doggi.png"] { width:100%; height:100%; object-fit:cover; object-position:center top; filter:drop-shadow(0 16px 18px rgb(48 39 32 / 14%));
+}
+@media (max-width:760px) {
+  .info-story-image:has(> img[src="img/doggi.png"]) { height:380px;
+  }
+}
+.info-story-copy h2 { margin: 15px 0; font: 700 clamp(30px, 4vw, 46px)/1.1 var(--serif);
+}
+.info-story-copy > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.9;
+}
+.info-story-copy .btn { margin-top: 14px;
+}
+.info-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #ddd4e9;
+  padding: 1px 6%;
+}
+.info-values article { padding: 38px 30px; background: var(--white);
+}
+.info-values article > b { color: var(--purple); font: 800 12px var(--round);
+}
+.info-values h2 { font: 700 22px var(--serif);
+}
+.info-values p { color: var(--muted); font-size: 12px;
+}
+.info-page-cta { padding: 58px 20px; text-align: center; color: white; background: var(--deep);
+}
+.info-page-cta h2 { margin: 0 0 22px; font: 700 clamp(28px, 4vw, 42px) var(--serif);
+}
+@media (max-width: 760px) {
+  .info-story { grid-template-columns: 1fr; gap: 30px; margin: 50px auto;
+  }
+  .info-story-image { height: 330px;
+  }
+  .info-values { grid-template-columns: 1fr; padding: 1px 6%;
+  }
+  .info-values article { padding: 25px;
+  }
+}
+
+/* About Us: scroll-driven family video reveal */
+.about-scroll-hero { position:relative; height:220vh; background:#382c56;
+}
+.about-scroll-stage { position:sticky; top:0; height:100vh; height:100svh; min-height:560px; overflow:hidden; isolation:isolate; background:linear-gradient(135deg,#57417b,#282b50);
+}
+.about-scroll-backdrop,.about-scroll-shade { position:absolute; inset:0; width:100%; height:100%;
+}
+.about-scroll-backdrop { z-index:-2; object-fit:cover; filter:blur(2px) brightness(.65) saturate(.78); opacity:var(--about-backdrop-opacity,1); transform:scale(1.04);
+}
+.about-scroll-shade { z-index:-1; background:linear-gradient(120deg,rgb(47 34 72 / 65%),rgb(23 34 56 / 38%));
+}
+.about-scroll-media { position:absolute; z-index:1; top:50%; left:50%; width:var(--about-media-width, min(340px,76vw)); height:var(--about-media-height, min(410px,62vh)); max-width:94vw; max-height:78vh; overflow:hidden; border:1px solid rgb(255 255 255 / 44%); border-radius:24px; box-shadow:0 25px 80px rgb(15 13 29 / 38%); transform:translate(-50%,-50%); will-change:width,height,border-radius;
+}
+.about-scroll-media video { display:block; width:100%; height:100%; object-fit:cover;
+}
+.about-scroll-media-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgb(21 20 39 / 14%),transparent 48%,rgb(21 20 39 / 22%)); pointer-events:none;
+}
+.about-scroll-title { position:absolute; z-index:2; top:50%; left:50%; display:flex; align-items:center; justify-content:center; gap:clamp(10px,2vw,28px); width:100%; color:#fff; font:900 clamp(38px,6.5vw,88px)/.98 'Nunito',sans-serif; letter-spacing:-.055em; text-align:center; text-shadow:0 3px 22px rgb(15 13 29 / 28%); transform:translate(-50%,-50%); pointer-events:none;
+}
+.about-scroll-title span { display:block; transition:transform .12s linear;
+}
+.about-scroll-title span:first-child { transform:translateX(var(--about-title-left,0px));
+}
+.about-scroll-title span:last-child { transform:translateX(var(--about-title-right,0px));
+}
+.about-scroll-hint { position:absolute; z-index:2; bottom:clamp(24px,6vh,60px); left:50%; margin:0; color:#fff; font:700 12px/1.4 'DM Sans',sans-serif; letter-spacing:.1em; text-align:center; text-transform:uppercase; opacity:var(--about-hint-opacity,1); transform:translateX(-50%);
+}
+.about-scroll-hint span { display:block; margin-top:8px; color:#7de0ed; font-size:20px; animation:about-scroll-nudge 1.3s ease-in-out infinite;
+}
+.about-scroll-message { position:absolute; z-index:3; right:clamp(20px,7vw,100px); bottom:clamp(22px,6vh,64px); width:min(690px,78vw); margin:0; padding:clamp(24px,4vw,48px); border:1px solid rgb(255 255 255 / 18%); border-radius:24px; color:#fff; background:linear-gradient(135deg,rgb(83 62 126 / 96%),rgb(62 51 103 / 96%)); box-shadow:0 24px 70px rgb(15 13 29 / 28%); opacity:var(--about-message-opacity,0); transform:translateY(var(--about-message-y,24px)); pointer-events:none;
+}
+.about-scroll-message p:last-child { margin:0; font:500 clamp(17px,2.25vw,27px)/1.48 'DM Sans',sans-serif;
+}
+.about-scroll-kicker { margin:0 0 12px; color:#9eeaf1; font:800 11px/1.2 'Nunito',sans-serif; letter-spacing:.18em;
+}
+@keyframes about-scroll-nudge { 50% { transform:translateY(5px); } }
+@media (max-width:760px) {
+  .about-scroll-hero { height:185vh;
+  }
+  .about-scroll-stage { min-height:520px;
+  }
+  .about-scroll-title { flex-direction:column; gap:5px; font-size:clamp(39px,11vw,66px);
+  }
+  .about-scroll-message { right:5%; bottom:5%; width:90%; padding:24px 22px; border-radius:20px;
+  }
+  .about-scroll-message p:last-child { font-size:clamp(16px,4.4vw,20px); line-height:1.5;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .about-scroll-hint span { animation:none;
+  }
+}
+@media (min-width:761px) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) { margin-bottom:0;
+  }
+}
+
+/* Circular team spotlight adapted to the existing static About Us site */
+.about-team { position:relative; overflow:hidden; padding:clamp(60px,8vw,104px) 6%; background:radial-gradient(ellipse at 20% 45%,rgb(12 189 220 / 9%),transparent 32%),linear-gradient(145deg,#f7f4f0,#f1edf8);
+}
+.about-team::after { content:""; position:absolute; right:-90px; bottom:-140px; width:310px; height:310px; border-radius:50%; background:rgb(130 104 213 / 7%); pointer-events:none;
+}
+.about-team-heading { position:relative; z-index:1; width:min(1100px,100%); margin:0 auto 30px; text-align:center;
+}
+.about-team-heading .eyebrow { justify-content:center; margin:0 0 12px; color:#00869f; font:800 11px/1.2 'Nunito',sans-serif; letter-spacing:.17em;
+}
+.about-team-heading h2 { margin:0; color:#493772; font:800 clamp(36px,5vw,58px)/1.04 'Playfair Display',Georgia,serif; letter-spacing:-.03em;
+}
+.about-team-heading > p:last-child { margin:12px 0 0; color:#706779; font-size:15px;
+}
+.about-team-showcase { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); align-items:center; gap:clamp(24px,6vw,90px); width:min(1080px,100%); min-height:390px; margin:0 auto; padding:20px 5%; border:1px solid rgb(82 63 122 / 10%); border-radius:30px; background:rgb(255 255 255 / 74%); box-shadow:0 22px 65px rgb(64 44 91 / 10%);
+}
+.team-orbit { position:relative; width:100%; height:340px; perspective:1000px;
+}
+.team-person { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:clamp(150px,19vw,224px); aspect-ratio:1; padding:12px; border:6px solid #fff; border-radius:50%; color:#fff; background:linear-gradient(145deg,#7455bd,#523f7a 70%,#00869f); box-shadow:0 18px 46px rgb(50 37 78 / 23%); font:900 clamp(38px,5vw,62px)/1 'Nunito',sans-serif; letter-spacing:-.06em; cursor:pointer; will-change:transform,opacity; transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .4s ease,filter .4s ease;
+}
+.team-person::before { content:""; position:absolute; inset:9px; border:1px solid rgb(255 255 255 / 38%); border-radius:50%;
+}
+.team-person:nth-child(3n+2) { background:linear-gradient(145deg,#16a9bb,#087f93 70%,#523f7a);
+}
+.team-person:nth-child(3n) { background:linear-gradient(145deg,#9b82df,#7355b8 70%,#00869f);
+}
+.team-person span { position:relative; z-index:1; text-shadow:0 3px 14px rgb(24 24 50 / 22%);
+}
+.team-person:hover,.team-person:focus-visible { box-shadow:0 22px 56px rgb(50 37 78 / 30%); filter:brightness(1.08); outline:3px solid #0cbddc; outline-offset:5px;
+}
+.team-profile { min-width:0;
+}
+.team-profile.is-changing h3,.team-profile.is-changing .team-role,.team-profile.is-changing .team-count { animation:team-profile-in .38s ease both;
+}
+@keyframes team-profile-in { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+.team-count { margin:0 0 18px; color:#00869f; font:900 13px/1 'Nunito',sans-serif; letter-spacing:.12em;
+}
+.team-count span { color:#a29aa9;
+}
+.team-profile h3 { margin:0; color:#493772; font:800 clamp(34px,4vw,50px)/1.05 'Playfair Display',Georgia,serif;
+}
+.team-role { margin:9px 0 18px; color:#00869f; font:800 13px/1.3 'Nunito',sans-serif; letter-spacing:.04em;
+}
+.team-note { max-width:38ch; margin:0; color:#655e6d; font-size:15px; line-height:1.75;
+}
+.team-controls { display:flex; gap:10px; margin-top:26px;
+}
+.team-controls button { display:grid; place-items:center; width:46px; height:46px; border:1px solid rgb(82 63 122 / 17%); border-radius:50%; color:#fff; background:#523f7a; font-size:21px; cursor:pointer; transition:transform .2s ease,background .2s ease;
+}
+.team-controls button:hover,.team-controls button:focus-visible { background:#00869f; transform:translateY(-2px); outline:3px solid rgb(12 189 220 / 45%); outline-offset:3px;
+}
+@media (max-width:760px) {
+  .about-team { padding:54px 5%;
+  }
+  .about-team-heading > p:last-child { font-size:13px;
+  }
+  .about-team-showcase { grid-template-columns:1fr; gap:0; min-height:0; padding:16px 20px 26px; border-radius:24px;
+  }
+  .team-orbit { height:260px;
+  }
+  .team-person { width:clamp(130px,43vw,180px); border-width:5px;
+  }
+  .team-profile { padding:0 6px; text-align:center;
+  }
+  .team-profile h3 { font-size:38px;
+  }
+  .team-count { margin-bottom:10px;
+  }
+  .team-role { margin:7px 0 12px;
+  }
+  .team-note { margin-inline:auto; font-size:14px;
+  }
+  .team-controls { justify-content:center; margin-top:20px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .team-person,.team-controls button { transition:none;
+  }
+  .team-profile.is-changing h3,.team-profile.is-changing .team-role,.team-profile.is-changing .team-count { animation:none;
+  }
+}
+
+/* About Us footer: structured brand block, clear navigation and stronger close */
+.info-page + .site-footer { padding:56px clamp(24px,6vw,96px) 20px; border-top:4px solid #00869f; background:radial-gradient(ellipse at 92% 8%,rgb(12 189 220 / 13%),transparent 34%),linear-gradient(135deg,#36294f,#292138 72%,#302545);
+}
+.info-page + .site-footer .footer-top { display:grid; grid-template-columns:minmax(150px,.55fr) minmax(220px,1fr) minmax(300px,1.25fr); align-items:center; gap:clamp(18px,3vw,42px); width:min(1100px,100%); margin:0 auto; padding-bottom:34px;
+}
+.info-page + .site-footer .footer-brand { grid-column:1; grid-row:1 / span 2; align-self:center;
+}
+.info-page + .site-footer .footer-brand .brand-logo { width:138px; height:92px; object-fit:contain;
+}
+.info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1 / span 2; max-width:300px; margin:0; color:#e0d9ea; font:500 16px/1.65 'DM Sans',sans-serif;
+}
+.info-page + .site-footer .footer-top nav { grid-column:3; grid-row:1 / span 2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 20px; width:100%;
+}
+.info-page + .site-footer .footer-top nav::before { content:'EXPLORE PETNOVA'; grid-column:1 / -1; margin-bottom:5px; color:#bca9e8; font:800 10px/1.2 'Nunito',sans-serif; letter-spacing:.17em;
+}
+.info-page + .site-footer .footer-top nav a { color:#f7f4fc; font:700 13px/1.35 'DM Sans',sans-serif; transition:color .2s ease,transform .2s ease;
+}
+.info-page + .site-footer .footer-top nav a:hover { color:#75e7f1; transform:translateX(3px);
+}
+.info-page + .site-footer .footer-bottom { width:min(1100px,100%); margin:0 auto; padding-top:17px; border-top:1px solid rgb(255 255 255 / 15%); color:#c7bfd3; font-size:11px;
+}
+@media (max-width:760px) {
+  .info-page + .site-footer { padding:38px 24px 20px;
+  }
+  .info-page + .site-footer .footer-top { grid-template-columns:96px minmax(0,1fr); gap:15px; padding-bottom:25px;
+  }
+  .info-page + .site-footer .footer-brand { grid-column:1; grid-row:1;
+  }
+  .info-page + .site-footer .footer-brand .brand-logo { width:96px; height:68px;
+  }
+  .info-page + .site-footer .footer-top > p { grid-column:2; grid-row:1; font-size:13px;
+  }
+  .info-page + .site-footer .footer-top nav { grid-column:1 / -1; grid-row:2; gap:12px 16px;
+  }
+  .info-page + .site-footer .footer-bottom { align-items:flex-start;
+  }
+}
+
+/* Our Family and Paws story paired with the dog cutout */
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(24px,5vw,76px); width:100%; min-height:570px; margin:0; padding:34px clamp(24px,6vw,92px); overflow:hidden; background:#253c37;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"])::before { content:""; position:absolute; z-index:-2; inset:-18px; background:url('../img/petpark.jpg') center 48% / cover no-repeat; filter:blur(10px) saturate(1.15); transform:scale(1.06);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"])::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgb(26 45 39 / 49%),rgb(22 35 48 / 64%));
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:center; height:500px; overflow:visible; background:transparent;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { width:100%; height:110%; max-height:none; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 18px 28px rgb(0 0 0 / 28%));
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy { position:relative; z-index:1; max-width:760px; padding:clamp(24px,3.5vw,44px); border:1px solid rgb(255 255 255 / 26%); border-radius:24px; background:rgb(20 32 40 / 42%); box-shadow:0 22px 60px rgb(0 0 0 / 17%); backdrop-filter:blur(8px);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .story-kicker { margin:0 0 13px; color:#8cecf4; font:900 11px/1.2 'Nunito',sans-serif; letter-spacing:.19em;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { margin:0 0 21px; color:#fff; font:900 clamp(48px,6.2vw,82px)/.98 'Nunito',sans-serif; letter-spacing:-.055em; text-shadow:0 5px 25px rgb(0 0 0 / 22%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2::first-line { color:#27d1e3;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > p:not(.story-kicker) { max-width:38ch; margin:0; color:#fff; font:600 clamp(18px,1.7vw,23px)/1.62 'DM Sans',sans-serif; text-shadow:0 2px 14px rgb(0 0 0 / 30%);
+}
+.info-story + .info-values { margin-top:0;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values { position:relative; z-index:1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:0 6% 24px; background:#253c37;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article { position:relative; min-height:230px; padding:32px clamp(20px,2.5vw,38px); overflow:hidden; border:1px solid rgb(255 255 255 / 17%); border-right:0; background:linear-gradient(145deg,rgb(255 255 255 / 96%),rgb(247 250 248 / 94%)); box-shadow:0 16px 38px rgb(0 0 0 / 12%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:first-child { border-radius:20px 0 0 20px;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:last-child { border-right:1px solid rgb(255 255 255 / 17%); border-radius:0 20px 20px 0;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article > b { display:inline-grid; width:42px; height:42px; place-items:center; border-radius:50%; color:#fff; background:#00869f; font:900 13px 'Nunito',sans-serif; box-shadow:0 6px 16px rgb(0 134 159 / 24%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values h2 { margin:22px 0 10px; color:#203c41; font:800 clamp(20px,2vw,26px)/1.15 'Nunito',sans-serif; letter-spacing:-.025em;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values p { max-width:34ch; margin:0; color:#586a6a; font:500 14px/1.7 'DM Sans',sans-serif;
+}
+@media (max-width:760px) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values { grid-template-columns:1fr; gap:10px; padding:0 22px 24px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article,
+    .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:first-child,
+    .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:last-child { min-height:0; padding:24px; border:1px solid rgb(255 255 255 / 17%); border-radius:18px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) { grid-template-columns:1fr; gap:14px; min-height:0; padding:30px 22px 42px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { height:min(105vw,380px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { height:110%;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy { padding:24px 21px; border-radius:20px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { margin-bottom:15px; font-size:clamp(44px,11vw,66px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > p:not(.story-kicker) { font-size:17px; line-height:1.58;
+  }
+}
+
+/* Refined About Us family story: balanced type and connected value cards */
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) { grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr); gap:clamp(20px,4vw,56px); min-height:520px; padding:26px clamp(30px,6.3vw,92px);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { height:465px;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { height:108%;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy { max-width:680px; padding:clamp(26px,3.1vw,40px); border-radius:22px; background:rgb(24 39 39 / 58%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { max-width:none; margin:0 0 17px; font-size:clamp(44px,5vw,66px); line-height:1.02; letter-spacing:-.045em;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > p:not(.story-kicker) { max-width:40ch; font-size:clamp(17px,1.45vw,20px); line-height:1.55;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values { padding:0 6% 24px;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article { min-height:205px; padding:28px clamp(20px,2.5vw,34px); background:#fbfaf7; box-shadow:0 10px 26px rgb(0 0 0 / 10%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:first-child { border-radius:18px 0 0 18px;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:last-child { border-radius:0 18px 18px 0;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values h2 { margin:17px 0 8px; font-size:clamp(19px,1.7vw,23px);
+}
+@media (max-width:760px) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) { gap:10px; padding:26px 22px 34px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { height:min(100vw,360px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { max-width:none; font-size:clamp(42px,10vw,60px);
+  }
+}
+
+/* About Us: cutout dog on one solid color, with values over the park photo */
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) { min-height:500px; grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr); gap:clamp(18px,4vw,58px); padding:20px clamp(28px,7vw,104px) 0; overflow:hidden; background:#00869f;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"])::before,
+.info-story:has(.info-story-image > img[src="img/doggi.png"])::after { content:none;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { height:500px; align-items:flex-end; overflow:visible;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { width:112%; height:112%; object-fit:contain; object-position:center bottom; transform:translateY(1px); filter:drop-shadow(0 12px 14px rgb(0 45 55 / 20%));
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy { max-width:700px; padding:24px 0 42px; border:0; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { max-width:none; font-size:clamp(44px,5vw,68px);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2::first-line { color:#fff;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .story-kicker { color:#b8f5f4;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values { position:relative; isolation:isolate; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:42px clamp(28px,7vw,104px) 48px; background:url('../img/petpark.jpg') center 55% / cover no-repeat;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(100deg,rgb(10 40 37 / 82%),rgb(13 38 39 / 72%));
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article,
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:first-child,
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:last-child { min-height:0; padding:12px clamp(18px,2.7vw,38px); border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article + article { border-left:1px solid rgb(255 255 255 / 34%);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article > b { display:block; width:auto; height:auto; margin:0 0 14px; color:#9df1f1; background:none; box-shadow:none; font:900 13px/1 'Nunito',sans-serif; letter-spacing:.12em;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values h2 { margin:0 0 10px; color:#fff; font:800 clamp(20px,2vw,27px)/1.18 'Nunito',sans-serif; letter-spacing:-.02em;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values p { max-width:33ch; margin:0; color:rgb(255 255 255 / 88%); font:500 14px/1.7 'DM Sans',sans-serif;
+}
+@media (max-width:760px) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) { grid-template-columns:1fr; gap:0; min-height:0; padding:20px 22px 0;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { height:min(94vw,350px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { width:100%; height:110%;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy { padding:20px 2px 34px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy h2 { font-size:clamp(42px,10vw,58px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values { grid-template-columns:1fr; gap:0; padding:28px 22px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article,
+   .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:first-child,
+   .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article:last-child { padding:20px 4px;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article + article { border-top:1px solid rgb(255 255 255 / 34%); border-left:0;
+  }
+}
+
+/* Let the dog's ear overlap the purple edge and make both value dividers clear */
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) { position:relative; z-index:3; overflow:visible;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { position:relative; z-index:4;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { height:120%; transform:translateY(-22px);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article + article { position:relative; border-left:0;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article + article::before { content:""; position:absolute; top:0; bottom:0; left:0; width:1px; background:rgb(255 255 255 / 64%); box-shadow:0 0 10px rgb(255 255 255 / 16%);
+}
+@media (max-width:760px) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) { z-index:3;
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { height:112%; transform:translateY(-10px);
+  }
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) + .info-values article + article::before { top:0; right:0; bottom:auto; left:0; width:auto; height:1px; background:rgb(255 255 255 / 56%);
+  }
+}
+
+/* Rise-in reveal for the About Us dog and its copy; keep the cutout seated on the lower edge */
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) { overflow:visible;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image { align-items:flex-end;
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image img { transform:translateY(0);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image[data-reveal] { opacity:0; transform:translate3d(0,64px,0) scale(.98); transition:opacity .9s ease var(--reveal-delay,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image[data-reveal].is-visible { opacity:1; transform:translate3d(0,0,0) scale(1);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > [data-reveal] { opacity:0; transform:translate3d(0,38px,0); transition:opacity .75s ease var(--reveal-delay,0ms),transform .82s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms);
+}
+.info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > [data-reveal].is-visible { opacity:1; transform:translate3d(0,0,0);
+}
+@media (prefers-reduced-motion:reduce) {
+  .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image[data-reveal],
+   .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-image[data-reveal].is-visible,
+   .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > [data-reveal],
+   .info-story:has(.info-story-image > img[src="img/doggi.png"]) .info-story-copy > [data-reveal].is-visible { opacity:1; transform:none; transition:none;
+  }
+}
+
+/* Transparent pet ears peeking over the team showcase */
+.team-ears-wrap { position:relative; z-index:2; width:min(820px,86%); height:clamp(170px,20vw,235px); margin:-12px auto -58px; overflow:hidden; pointer-events:none;
+}
+.team-ears { display:block; width:100%; height:100%; object-fit:cover; object-position:center 78%;
+}
+.about-team-showcase { z-index:1;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { width:96%; height:148px; margin:-8px auto -44px;
+  }
+  .team-ears { object-position:center 82%;
+  }
+}
+
+/* Tighten the team ears into a small peek over the showcase edge */
+.team-ears-wrap { width:min(760px,82%); height:clamp(180px,18vw,220px); margin:-8px auto -132px;
+}
+.team-ears { object-position:center 78%;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { width:96%; height:150px; margin:-6px auto -92px;
+  }
+  .team-ears { object-position:center 82%;
+  }
+}
+
+/* Align the visible ear tips with the showcase top edge */
+.team-ears-wrap { transform:translateY(-14px);
+}
+@media (max-width:760px) {
+  .team-ears-wrap { transform:translateY(-10px);
+  }
+}
+
+/* Clear final alignment adjustment: raise the ear artwork while the panel stays fixed */
+.team-ears-wrap { transform:translateY(-30px) !important;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { transform:translateY(-20px) !important;
+  }
+}
+
+/* Raise the ear strip further toward the showcase top line */
+.team-ears-wrap { top:-48px; transform:translateY(-30px) !important;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-30px; transform:translateY(-20px) !important;
+  }
+}
+
+/* Fine-tune the ears closer to the panel's top edge */
+.team-ears-wrap { top:-68px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-44px;
+  }
+}
+
+/* Final ear alignment nudge */
+.team-ears-wrap { top:-82px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-54px;
+  }
+}
+
+/* Move the ear artwork higher without shifting the team card */
+.team-ears-wrap { top:-104px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-72px;
+  }
+}
+
+/* Slightly lower the ears for a closer match to the panel edge */
+.team-ears-wrap { top:-92px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-62px;
+  }
+}
+
+/* Tiny final upward adjustment for the ears */
+.team-ears-wrap { top:-98px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-67px;
+  }
+}
+
+/* Micro-adjust ear alignment */
+.team-ears-wrap { top:-102px;
+}
+@media (max-width:760px) {
+  .team-ears-wrap { top:-70px;
+  }
+}
+
+/* Subtle upward arch on both team heading lines */
+.team-arc-copy { display:inline-flex; align-items:baseline; white-space:pre;
+}
+.team-arc-copy > span { display:inline-block; transform:translateY(var(--arc-y,0));
+}
+
+/* Center and clearly arc both team heading lines */
+.about-team-heading .eyebrow > .team-arc-copy { width:auto; height:auto; background:none;
+}
+.about-team-heading .eyebrow { width:100%; justify-content:center;
+}
+.team-arc-title { justify-content:center;
+}
+.about-team-heading .eyebrow > span[aria-hidden="true"] { display:none;
+}

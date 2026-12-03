@@ -221,3 +221,9 @@
   .ssf-bottom > span { margin-left:0; }
   .ssf-bottom > a { margin-right:92px; }
 }
+
+/* Celular: que la palabra petnova no tape el texto de abajo */
+@media(max-width:760px) {
+  .sticker-slap-footer .ssf-stage { height:300px; min-height:300px; }
+  .sticker-slap-footer .ssf-wordmark { bottom:2%; }
+}
