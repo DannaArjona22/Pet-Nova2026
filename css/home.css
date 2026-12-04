@@ -3737,7 +3737,7 @@ body.modal-open {
 }
 .last-call .btn-light { background: #0cbddc; color: #fff; box-shadow: 0 8px 22px rgb(119 57 34 / 18%);
 }
-.last-call .btn-light:hover { background: #c94f27;
+.last-call .btn-light:hover { background: #0cbddc;
 }
 .last-call .btn-light span { color: #fff;
 }
