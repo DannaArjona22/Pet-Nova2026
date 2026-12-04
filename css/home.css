@@ -3735,7 +3735,7 @@ body.modal-open {
 }
 .last-call-description { max-width: 450px; margin: 0 0 25px; color: #51476a; font: 500 clamp(15px, 1.25vw, 18px)/1.6 'DM Sans', sans-serif;
 }
-.last-call .btn-light { background: #df6335; color: #fff; box-shadow: 0 8px 22px rgb(119 57 34 / 18%);
+.last-call .btn-light { background: #0cbddc; color: #fff; box-shadow: 0 8px 22px rgb(119 57 34 / 18%);
 }
 .last-call .btn-light:hover { background: #c94f27;
 }
